@@ -5,71 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shah Retinal Care - AI Microaneurysm Detection</title>
   <style>
-    body {
-      font-family: 'Segoe UI', sans-serif;
-      margin: 0;
-      background: linear-gradient(to right, #f8f9fa, #e0f7fa);
-      color: #333;
-      text-align: center;
-    }
-    header {
-      background-color: #0078D4;
-      color: white;
-      padding: 1rem;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 2rem;
-    }
-    header p {
-      margin: 0.2rem 0 0;
-    }
-    main {
-      padding: 2rem 1rem;
-    }
-    input[type="file"], input[type="button"] {
-      margin: 1rem auto;
-      display: block;
-    }
-    img {
-      max-width: 90%;
-      margin: 1rem auto;
-      border-radius: 8px;
-    }
-    .result {
-      margin-top: 1.5rem;
-      font-weight: bold;
-      color: #005a9e;
-      font-size: 1.1rem;
-      padding: 1rem;
-      background-color: #e3f2fd;
-      border-radius: 8px;
-      display: inline-block;
-      text-align: left;
-    }
-    footer {
-      background-color: #004578;
-      color: white;
-      padding: 1rem;
-      font-size: 0.9rem;
-    }
-    .github-link {
-      margin-top: 0.5rem;
-      display: block;
-      color: #fff;
-      text-decoration: underline;
-    }
-    @media (max-width: 600px) {
-      header h1 {
-        font-size: 1.5rem;
-      }
-    }
+    body { font-family: 'Segoe UI', sans-serif; margin: 0; background: linear-gradient(to right, #f8f9fa, #e0f7fa); color: #333; text-align: center; }
+    header { background-color: #0078D4; color: white; padding: 1rem; }
+    header h1 { margin: 0; font-size: 2rem; }
+    main { padding: 2rem 1rem; }
+    input[type="file"], input[type="button"] { margin: 1rem auto; display: block; }
+    img { max-width: 90%; margin: 1rem auto; border-radius: 8px; }
+    .result { margin-top: 1.5rem; font-weight: bold; color: #005a9e; font-size: 1.1rem; padding: 1rem; background-color: #e3f2fd; border-radius: 8px; display: inline-block; text-align: left; max-width: 800px; }
+    footer { background-color: #004578; color: white; padding: 1rem; font-size: 0.9rem; }
+    .github-link { margin-top: 0.5rem; display: block; color: #fff; text-decoration: underline; }
+    @media (max-width: 600px) { header h1 { font-size: 1.5rem; } }
   </style>
 </head>
 <body>
   <header>
     <h1>Shah Retinal Care</h1>
-    <p><strong>SITER Project</strong> – AI Model for Automated Microaneurysms Detection</p>
+    <p><strong>SITER Project</strong> – AI Model for Automated Microaneurysm Detection</p>
   </header>
 
   <main>
@@ -110,39 +61,22 @@
         return;
       }
 
-      resultBox.textContent = "Analyzing... Please wait.";
-
-      const predictionKey = "1f4BnGbuqu6AlX8lTrTpVXReK4yH8qwlMX4DhYHoFBtOikxKUQVyJQQJ99BGACGhslBXJ3w3AAAIACOG2NlD";
-      const endpoint = "https://steffundusapp-prediction.cognitiveservices.azure.com/customvision/v3.0/Prediction/128a7fd0-1984-4b86-b933-9bc8af9d6a9a/classify/iterations/Iteration1/image";
-
-      try {
-        const response = await fetch(endpoint, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/octet-stream",
-            "Prediction-Key": predictionKey
-          },
-          body: file
-        });
-
-        const data = await response.json();
-
-        if (data.predictions && data.predictions.length > 0) {
-          const topResults = data.predictions.slice(0, 3);
-          let output = "<strong>AI Analysis Result:</strong><br><ul>";
-          topResults.forEach(prediction => {
-            const confidence = (prediction.probability * 100).toFixed(2);
-            output += `<li><strong>${prediction.tagName}</strong> detected with <strong>${confidence}%</strong> confidence.</li>`;
-          });
-          output += "</ul><p>The model has analyzed the fundus image using Azure AI. Please consult a medical professional for diagnosis confirmation.</p>";
-          resultBox.innerHTML = output;
-        } else {
-          resultBox.innerHTML = "No findings detected. Please try another image.";
-        }
-      } catch (error) {
-        console.error("Error during prediction:", error);
-        resultBox.innerHTML = "An error occurred while analyzing the image. Please try again.";
-      }
+      /*
+       * SECURITY NOTICE:
+       * The previous version of this public frontend contained an Azure
+       * Custom Vision Prediction-Key. Credentials must never be embedded
+       * in browser-side JavaScript. The key has intentionally been removed.
+       *
+       * Production architecture:
+       * Browser -> authenticated backend/API -> Azure Custom Vision
+       * Store the Azure credential in a server-side environment variable or
+       * secret manager such as Azure Key Vault.
+       */
+      resultBox.innerHTML =
+        "<strong>Inference endpoint not configured in the public frontend.</strong><br>" +
+        "The Azure Custom Vision credential was removed from client-side code " +
+        "for security. Configure a secure backend/API before enabling inference. " +
+        "This prototype is not a medical diagnostic system.";
     }
   </script>
 </body>
