@@ -132,9 +132,11 @@ Browser
 
 ## Authors
 
-**Dr. Shahul Hameed C** and **S. Steffi**
+**Dr. Shahul Hameed C**  
+AI & Autonomous System Software Lead, **EducationSha Tech Solutions**, Chennai, India  
+Ph.D. in Computer Science & Engineering
 
-Vel Tech Rangarajan Dr. Sagunthala R&D Institute of Science and Technology, Chennai, India
+Co-author: **S. Steffi**
 
 GitHub: https://github.com/educationsha
 
